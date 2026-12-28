@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ninza on Ton ($NINZA)</title>
+<meta name="claude:search" content="A memecoin landing page for Ninza on Ton ($NINZA) on the TON chain. Visitors watch a promo video, defend the TON chain in a ninja game and read the legend of Ninza. Dark navy with cyan neon and a ninja mascot.">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09131f;--panel:#102235;--ink:#eaf6ff;--mute:#9db6cc;--cy:#2ef2f5;--ton:#0088cc;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Exo 2',system-ui,sans-serif;text-align:center}
+h1,h2{font-family:'Russo One',Impact,sans-serif;font-weight:400;line-height:1.15;margin:0 0 16px}h1{font-size:clamp(2.6rem,11vw,5rem)}h2{font-size:1.8rem}
+section,header,footer{padding:48px 20px;max-width:760px;margin:auto}
+img,video{max-width:100%}.logo{width:min(340px,85%);border-radius:24px;box-shadow:0 0 60px #2ef2f555}
+button{font:600 1rem 'Exo 2',sans-serif;border:2px solid var(--cy);background:transparent;color:var(--ink);padding:10px 20px;border-radius:6px;cursor:pointer}
+button.on,.main{background:var(--cy);color:#04202b}button:focus-visible{outline:3px solid #fff}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ca{background:var(--panel);padding:14px;border-radius:8px;margin:20px 0;overflow-wrap:anywhere}
+video{width:100%;border:2px solid var(--ton);border-radius:10px}
+#cv{width:100%;max-width:480px;background:var(--panel);border-radius:12px;touch-action:manipulation}.wrap{position:relative;max-width:480px;margin:auto}#tut{position:absolute;inset:0;background:#09131ff2;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center}#tut[hidden]{display:none}.pad button{flex:1;max-width:220px;padding:18px;touch-action:manipulation;user-select:none}
+.mascot{background:#dbdad8;color:#09131f;border-radius:14px;padding:0 0 20px;overflow:hidden}.mascot img{display:block;width:100%}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ton)}dl div{background:var(--bg);padding:14px}dt{color:var(--mute)}dd{margin:0;font-weight:600}
+.btn{display:inline-block;min-width:200px;color:#fff;background:var(--ton);padding:14px 26px;border-radius:999px;font-size:1rem;text-decoration:none;font-weight:600;box-shadow:0 4px 0 #005b88,0 0 18px #0088cc88}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #005b88}
+footer{color:var(--mute);font-size:.85rem}
+</style></head><body>
+<header><img class="logo" src="mascot.jpg" alt="Ninza mascot">
+<h1>Ninza on Ton</h1><p>The smallest ninja on the TON chain. Silent moves, loud community. $NINZA</p>
+<div class="ca">Contract address: <b id="ca">Coming soon</b></div>
+<div class="row"><button class="main" id="copy">Copy address</button><button onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">Play the game</button></div>
+<p id="msg" role="status"></p>
+<div class="row"><a class="btn" href="https://t.me/Ninza_on_ton" target="_blank" rel="noopener">✈ Join channel</a><a class="btn" href="https://x.com/Ninzaonton" target="_blank" rel="noopener">𝕏 Follow on X</a></div></header>
+<section><h2>Live chart</h2>
+<iframe title="NINZA live price chart" src="https://dexscreener.com/ton/EQAmyticYF0JnP5-SYFQiLDmTBNErDuJ30C5LrWI2wANNJ3v?embed=1&amp;theme=dark&amp;info=0" style="width:100%;height:520px;border:2px solid var(--ton);border-radius:10px" loading="lazy"></iframe>
+<p><a style="color:var(--cy)" href="https://dexscreener.com/ton/EQAmyticYF0JnP5-SYFQiLDmTBNErDuJ30C5LrWI2wANNJ3v" target="_blank" rel="noopener">Open chart on DEX Screener</a></p></section>
+<section><h2>Watch Ninza</h2><video src="promo.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></section>
+<section id="game"><h2>Protect the TON chain</h2><p>Hackers and bugs are attacking. Tap an enemy to throw a shuriken before it breaks a block.</p>
+<p>Score <b id="sc">0</b> | Wave <b id="wv">1</b> | Best <b id="best">0</b></p>
+<div class="wrap"><canvas id="cv" width="720" height="720" aria-label="Protect the TON chain game"></canvas><div id="tut" hidden><h2 id="th"></h2><p id="tp"></p><div class="row"><button id="skip">Skip</button><button class="main" id="nx">Next</button></div></div></div>
+<div class="row pad"><button class="main" id="go">Start defence</button><button id="slash">Shadow slash (0/12)</button><button id="help">How to play</button></div><p id="rank" role="status">You have 5 blocks. Keyboard: Space throws, X slashes.</p></section>
+<section><div class="mascot"><img src="mascot.jpg" alt="Ninza mascot in black armour with cyan lights"><h2>Meet Ninza</h2><p>Guardian of the chain.</p></div>
+<article style="text-align:left;max-width:60ch;margin:32px auto 0"><h2>The legend of Ninza</h2>
+<p>When the TON chain was young, blocks moved fast and the community grew by the day. But speed attracts trouble. Out of the dark corners of the network came the Bugs, then the Hackers, all hungry to break the chain one block at a time.</p>
+<p>The big warriors were too loud and too slow. Then a small figure stepped out of the shadows. He wore black armour lit with cyan, carried a pouch of shurikens and had the TON mark on his belt. His name was Ninza.</p>
+<p>He never asked for a crown. Every night he stands before the blocks, and every attack that fails adds to his legend. But one ninja cannot watch every corner, so he began calling others to his side.</p>
+<p>$NINZA is the badge of that clan: people who show up, share memes and have each other’s backs. Small in size, silent in moves, loud as a community.</p></article></section>
+<section><h2><img src="ton.jpg" alt="" width="34" style="vertical-align:middle;border-radius:50%"> Token details</h2>
+<dl><div><dt>Name</dt><dd>Ninza on Ton</dd></div><div><dt>Ticker</dt><dd>$NINZA</dd></div><div><dt>Chain</dt><dd>TON</dd></div><div><dt>Total supply</dt><dd>1,000,000,000</dd></div></dl></section>
+<footer><div class="row" style="margin-bottom:24px"><a class="btn" href="https://t.me/Ninza_on_ton" target="_blank" rel="noopener">✈ Telegram channel</a><a class="btn" href="https://x.com/Ninzaonton" target="_blank" rel="noopener">𝕏 @Ninzaonton</a><a class="btn" href="https://t.me/Ninza_Sqaud" target="_blank" rel="noopener">💬 Telegram group</a></div>$NINZA is a memecoin made for fun and community. It has no guaranteed value and you can lose all the money you put in. This is not financial advice.</footer>
+<script>
+const CA="EQAmyticYF0JnP5-SYFQiLDmTBNErDuJ30C5LrWI2wANNJ3v";   // লঞ্চের পর এখানে contract address বসান
+const $=i=>document.getElementById(i);
+if(CA)$('ca').textContent=CA;
+$('copy').onclick=()=>{if(!CA){$('msg').textContent='The address is not out yet.';return}
+navigator.clipboard.writeText(CA).then(()=>$('msg').textContent='Address copied.',()=>$('msg').textContent='Press and hold the address to copy it.')};
+const cv=$('cv'),c=cv.getContext('2d'),img=new Image();img.src='sprite.png';c.scale(2,2);
+let on=false,foes=[],stars=[],blocks=5,score=0,kills=0,charge=0,wave=1,ny=180,next=0,cool=0,flash=0,last=0,best=0;try{best=+localStorage.getItem('nzd')||0}catch(e){}
+$('best').textContent=best;
+function hud(){$('sc').textContent=score;$('wv').textContent=wave;$('slash').textContent=charge>=12?'Shadow slash ready':'Shadow slash ('+charge+'/12)'}
+function start(){foes=[];stars=[];blocks=5;score=kills=charge=flash=cool=0;wave=1;ny=180;next=.5;parts=[];time=shake=0;banner=2;on=true;hud();$('go').style.display=$('help').style.display='none';$('rank').textContent='Defend the chain!';last=performance.now();requestAnimationFrame(loop)}
+function shoot(x,y){if(!on||cool>0)return;ny=Math.max(70,Math.min(340,y+28));const sy=ny-32,a=Math.atan2(y-sy,Math.max(x-95,20));stars.push({x:95,y:sy,vx:Math.cos(a)*520,vy:Math.sin(a)*520});cool=.22}
+function slash(){if(!on||charge<12)return;charge=0;flash=.3;foes.forEach(f=>{f.hp-=f.k=='boss'?4:9;if(f.hp<=0)kill(f)});charge=0;hud()}
+let parts=[],time=0,banner=0,shake=0;
+function burst(x,y,col){for(let i=0;i<14;i++){const a=Math.random()*7,v=40+Math.random()*140;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5,col})}}
+const COL={bug:'#ff5470',hack:'#b36bff',bot:'#5dff9b',boss:'#ffc857'};
+function add(k){const hp={bug:1,hack:2,bot:1,boss:6+wave}[k],sp={bug:1,hack:.85,bot:1.7,boss:.4}[k];
+foes.push({k,x:390,y:k=='boss'?180:35+Math.random()*290,hp,max:hp,r:{bug:14,hack:18,bot:12,boss:36}[k],v:(40+Math.random()*12)*Math.min(1+(wave-1)*.11,2.6)*sp})}
+function kill(f){f.dead=true;score+=f.max*10;kills++;charge=Math.min(12,charge+1);burst(f.x,f.y,COL[f.k]);hud()}
+function glow(col,n){c.shadowColor=col;c.shadowBlur=n}
+function disc(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function foe(f,t){const col=COL[f.k],r=f.r,y=f.y+Math.sin(t/180+f.max)*2;c.save();c.translate(f.x,y);glow(col,14);c.strokeStyle=col;c.lineWidth=2;
+if(f.k=='bug'){for(let i=-1;i<2;i++){const w=Math.sin(t/70+i)*3;c.beginPath();c.moveTo(i*7-w,-r-5);c.lineTo(i*5,0);c.lineTo(i*7+w,r+5);c.stroke()}disc(0,0,r-2,col)}
+else if(f.k=='bot'){c.fillStyle=col;c.beginPath();c.moveTo(-r-5,0);c.lineTo(r,-r);c.lineTo(r/2,0);c.lineTo(r,r);c.fill()}
+else{c.fillStyle=col;c.beginPath();c.moveTo(0,-r-4);c.quadraticCurveTo(r+8,-r/2,r,r);c.lineTo(-r,r);c.quadraticCurveTo(-r-8,-r/2,0,-r-4);c.fill();glow(col,0);disc(0,1,r*.62,'#0b0f1c')}
+glow(col,0);disc(-r*.3,-2,r*.13+1,'#fff');disc(r*.2,-2,r*.13+1,'#fff');
+if(f.max>1){c.fillStyle='#000a';c.fillRect(-r,-r-14,r*2,4);c.fillStyle=col;c.fillRect(-r,-r-14,r*2*f.hp/f.max,4)}c.restore()}
+function draw(t){c.save();const g=c.createLinearGradient(0,0,0,360);g.addColorStop(0,'#071022');g.addColorStop(1,'#12365a');c.fillStyle=g;c.fillRect(0,0,360,360);
+if(shake>0)c.translate(Math.random()*8-4,Math.random()*8-4);
+for(let i=0;i<40;i++){c.globalAlpha=.3+.5*Math.abs(Math.sin(t/700+i));disc((i*97-t/90%360+360)%360,(i*53)%220,1,'#cfefff')}c.globalAlpha=1;
+glow('#9fe8ff',30);disc(285,62,26,'#d9f6ff');glow('#000',0);
+for(let i=0;i<9;i++){const x=i*44-8,h=45+(i*37)%70;c.fillStyle='#0a1a2e';c.fillRect(x,360-h,38,h);c.fillStyle='#2ef2f566';for(let j=8;j<h-6;j+=14)c.fillRect(x+8+(j*i)%18,360-h+j,4,5)}
+for(let i=0;i<5;i++){const y=20+i*68,ok=i<blocks,col=ok?'#2ef2f5':'#7a2c42';if(i<4){c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.ellipse(30,y+58,6,12,0,0,7);c.stroke()}
+glow(col,ok?10+4*Math.sin(t/300+i):0);c.fillStyle=ok?'#0088cc':'#2a1620';c.beginPath();c.moveTo(8,y+10);c.lineTo(30,y);c.lineTo(52,y+10);c.lineTo(52,y+40);c.lineTo(30,y+50);c.lineTo(8,y+40);c.closePath();c.fill();c.strokeStyle=col;c.stroke();glow(col,0);
+c.strokeStyle=ok?'#fff':'#ff5470';c.beginPath();if(ok){c.moveTo(19,y+16);c.lineTo(41,y+16);c.lineTo(30,y+36);c.closePath();c.moveTo(30,y+16);c.lineTo(30,y+36)}else{c.moveTo(20,y+15);c.lineTo(40,y+35);c.moveTo(40,y+15);c.lineTo(20,y+35)}c.stroke()}
+if(img.complete&&img.naturalWidth){const h=76,w=h*img.width/img.height;glow('#2ef2f5',16);c.drawImage(img,86-w/2,ny-h+2+Math.sin(t/150)*2,w,h);glow('#000',0)}
+foes.forEach(f=>foe(f,t));
+stars.forEach(s=>{c.strokeStyle='#2ef2f577';c.lineWidth=4;c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-s.vx*.05,s.y-s.vy*.05);c.stroke();c.save();c.translate(s.x,s.y);c.rotate(t/40);glow('#fff',8);c.fillStyle='#eaf6ff';c.beginPath();for(let i=0;i<8;i++){const d=i%2?3:11;c.lineTo(Math.cos(i*Math.PI/4)*d,Math.sin(i*Math.PI/4)*d)}c.fill();c.restore()});
+parts.forEach(p=>{c.globalAlpha=Math.max(0,p.l*2);c.fillStyle=p.col;c.fillRect(p.x,p.y,4,4)});c.globalAlpha=1;
+if(flash>0){c.fillStyle='rgba(46,242,245,'+flash*2+')';c.fillRect(0,0,360,360)}
+if(banner>0&&on){c.globalAlpha=Math.min(1,banner);c.fillStyle='#fff';c.font="24px 'Russo One',sans-serif";c.textAlign='center';c.fillText(wave%5?'Wave '+wave:'Boss wave '+wave,200,110);c.globalAlpha=1}
+c.restore()}
+function loop(t){const d=Math.max(0,Math.min((t-last)/1000,.04));last=t;cool-=d;flash-=d;next-=d;shake-=d;banner-=d;time+=d;
+const w=1+Math.floor(time/18);if(w>wave){wave=w;banner=2;if(wave%5==0)add('boss');hud()}
+if(next<=0){const r=Math.random();add(wave>2&&r<Math.min(.08*(wave-2),.3)?'bot':wave>1&&r>1-Math.min(.1*wave,.4)?'hack':'bug');next=Math.max(.4,1.5*Math.pow(.89,wave-1))}
+foes.forEach(f=>f.x-=f.v*d);
+stars.forEach(s=>{s.x+=s.vx*d;s.y+=s.vy*d;const f=foes.find(f=>!f.dead&&Math.hypot(f.x-s.x,f.y-s.y)<f.r+10);if(f){s.dead=true;burst(s.x,s.y,'#fff');if(--f.hp<=0)kill(f)}});
+foes.forEach(f=>{if(!f.dead&&f.x-f.r<50){f.dead=true;blocks-=f.k=='boss'?3:1;shake=.35;burst(50,f.y,'#ff5470')}});
+parts.forEach(p=>{p.x+=p.vx*d;p.y+=p.vy*d;p.l-=d});parts=parts.filter(p=>p.l>0);
+foes=foes.filter(f=>!f.dead);stars=stars.filter(s=>!s.dead&&s.x<380&&s.y>-20&&s.y<380);
+if(blocks<=0){blocks=0;on=false;shake=flash=0}
+draw(t);
+if(!on){if(score>best){best=score;$('best').textContent=score;try{localStorage.setItem('nzd',score)}catch(e){}}
+$('go').style.display=$('help').style.display='';$('go').textContent='Defend again';$('rank').textContent='The chain fell. '+score+' points, wave '+wave+'. Rank: '+(wave>=8?'Chain Guardian':wave>=4?'Ninja':'Trainee');return}
+requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect();shoot((e.clientX-r.left)*360/r.width,(e.clientY-r.top)*360/r.height)});
+const TUT=[['Your mission','Keep the 5 TON blocks on the left safe. Every enemy that reaches them breaks one.'],['Throw shurikens','Tap on an enemy, or just ahead of it, and Ninza throws there.'],['Know your enemies','Red bug: 1 hit. Purple hacker: 2 hits. Green bot: very fast. Every 5th wave brings a gold boss that breaks 3 blocks.'],['Shadow slash','Defeat 12 enemies to charge it, then press the button to clear the screen.']];
+let step=0,play=false,seen=false;try{seen=!!localStorage.getItem('nzt')}catch(e){}
+function show(){$('th').textContent=TUT[step][0];$('tp').textContent=TUT[step][1]+' ('+(step+1)+'/'+TUT.length+')';$('nx').textContent=step<TUT.length-1?'Next':play?'Start defence':'Got it'}
+function open_(p){play=p;step=0;show();$('tut').hidden=false}
+function close_(){$('tut').hidden=true;seen=true;try{localStorage.setItem('nzt',1)}catch(e){}if(play)start()}
+$('nx').onclick=()=>{if(step<TUT.length-1){step++;show()}else close_()};$('skip').onclick=close_;
+$('help').onclick=()=>open_(false);$('go').onclick=()=>seen?start():open_(true);$('slash').onclick=slash;
+addEventListener('keydown',e=>{if(!on)return;if(e.code=='Space'){e.preventDefault();const f=[...foes].sort((a,b)=>a.x-b.x)[0];if(f)shoot(f.x,f.y)}if(e.code=='KeyX')slash()});
+img.onload=()=>draw(0);draw(0);
+</script></body></html>
